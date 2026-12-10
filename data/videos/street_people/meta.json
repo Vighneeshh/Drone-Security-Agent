@@ -1,0 +1,13 @@
+{
+ "title": "Real clip: people gathered on a street outside the site",
+ "source_url": "https://www.pexels.com/video/drone-footage-of-people-walking-in-a-street-4765988/",
+ "license": "Pexels License (free to use)",
+ "description": "Real aerial clip, sampled at 2.0 fps. Change detection sent 21 of 37 frames to the VLM (43% fewer calls). Telemetry is simulated (the clip has none).",
+ "fps": 2.0,
+ "sampled": 37,
+ "vlm_calls": 21,
+ "vlm_call_reduction": 0.432,
+ "one_sentence_summary": "An aerial security view continuously shows pedestrians walking along a marked street alongside parked vehicles and trees over the course of three minutes.",
+ "diff_threshold": 20.0,
+ "yolo": null
+}

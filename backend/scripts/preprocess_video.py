@@ -135,6 +135,7 @@ def main() -> None:
     cap = cv2.VideoCapture(args.video)
     src_fps = cap.get(cv2.CAP_PROP_FPS) or 25
     step = max(1, int(round(src_fps / args.fps)))
+    expected = max(1, min(args.max_frames, int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0) // step + 1))
     start = datetime.fromisoformat(args.start)
     last_key_small = None
     last_classes: set[str] = set()
@@ -175,7 +176,7 @@ def main() -> None:
         elif changed:
             last_key_small, last_classes = small, classes
         v = last_vlm or {"caption": "aerial view, scene not captioned (no VLM key)", "detections": []}
-        zone = zones[(n - 1) * len(zones) // max(1, args.max_frames)]
+        zone = zones[min(len(zones) - 1, (n - 1) * len(zones) // expected)]
         tel = pmap.pose_for_zone(zone) | {"battery_pct": round(max(30, 95 - n * 0.4), 1), "wind_mps": 3.5, "gps_fix": True}
         frames.append({
             "frame_id": n, "ts": (start + timedelta(seconds=t_real * args.time_scale)).isoformat(timespec="seconds"),

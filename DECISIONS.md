@@ -61,3 +61,25 @@ Each entry: decision, alternatives, why. These are the choices I expect to be as
 
 15. **Real video is preprocessed offline.** No GPU on the server and VLM rate limits. Change detection (+ optional
     YOLO) gates the VLM; the app replays the cached JSONL. Telemetry for the clip is simulated and labelled as such.
+
+16. **Model: `gemini-3.5-flash-lite`, and a committed LLM cache.** The planned `gemini-2.5-flash` is no longer
+    available to new API keys (404), which is why early LLM calls on the deployed app failed. `gemini-3.5-flash`
+    works but the free tier allows only **20 requests per day** per model; we hit that limit while captioning one
+    clip. Flash-lite has a much larger free quota. Every LLM answer is cached on disk by a hash of
+    (purpose, model, prompt, schema), and the cache produced by the evaluation run is committed. The deployed app
+    replays the same scenarios, so it reads answers from the cache instead of spending quota, and stays fast.
+
+17. **Change detection works on a steady camera, not on a moving one.** Measured on the two real clips at 2 fps:
+    *parking lot* (slow, steady pass): 8 of 57 frames sent to the VLM (**86% fewer calls**), captions stay
+    accurate. *Street with people* (camera moving, people walking): almost every frame differs by 20+ grey levels
+    from the last keyframe, so only **43%** of calls were saved, even with a higher threshold. A fixed
+    pixel-difference threshold cannot tell camera motion from scene change. Next step: compensate for drone
+    motion with telemetry (or optical flow) before differencing, or compare cheap image embeddings instead of pixels.
+
+18. **Client-side pacing of LLM calls (4.2 s apart).** The first LLM evaluation burst past the free tier's 15
+    requests/minute, the circuit breaker opened, and only 8 of 20 hard frames reached the model. Pacing calls
+    (and falling back to offline rather than queueing a user request for more than 12 s) fixed it: 20/20.
+    Result on the held-out scenario: recall 0.42 → **1.00**, precision 0.83 → 0.67, F1 0.56 → **0.80**. The LLM
+    finds every paraphrased incident but over-extracts background objects ("among the parked vehicles" becomes a
+    car seen at 04:10). I did not tune the prompt on the held-out set; a fix would be a "background object" flag
+    in the extraction schema, validated on new held-out data.

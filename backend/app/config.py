@@ -18,13 +18,14 @@ class Settings(BaseSettings):
     # OpenAI-compatible endpoint). With no key the app runs fully offline.
     llm_provider: str = "gemini"
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     gemini_embed_model: str = "gemini-embedding-001"
     openai_api_key: str = ""
     openai_base_url: str = "https://api.groq.com/openai/v1"
     openai_model: str = "llama-3.3-70b-versatile"
     llm_timeout_s: float = 20.0
     llm_max_retries: int = 2
+    llm_min_interval_s: float = 4.2  # free tier allows 15 requests/min per model
     force_offline: bool = False
 
     data_dir: Path = ROOT / "data"

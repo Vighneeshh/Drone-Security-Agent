@@ -61,6 +61,12 @@ calls the Gemini VLM **only on scene changes**. It writes `data/videos/<name>/fr
 the app replays like a scenario (pick the 🎥 run). The clip has no telemetry, so a patrol over chosen zones is
 simulated; that is stated in the run description.
 
+Clips used in the demo (Pexels License, free to use; the .mp4 files are not committed, only the processed output):
+* *Aerial footage of a parking lot*: https://www.pexels.com/video/aerial-footage-of-a-parking-lot-5587732/
+  (2 fps, 57 frames, VLM on 8 = 86% fewer calls)
+* *Drone footage of people walking in a street*: https://www.pexels.com/video/drone-footage-of-people-walking-in-a-street-4765988/
+  (2 fps, 37 frames, VLM on 21 = 43% fewer calls: the camera moves, see DECISIONS 17)
+
 Where to get a clip: any short public aerial/drone clip of a car park or gate with people and vehicles,
 e.g. free-licence drone footage from Pexels/Pixabay (check the licence), or a VisDrone sequence (research use).
 ```bash
@@ -83,7 +89,7 @@ The Dockerfile builds the React app, then serves it plus the API from one contai
 The index is rebuilt from `data/` on every start, so the demo is reproducible.
 (Hugging Face Docker Spaces now need a paid plan, so they were dropped; see DECISIONS.md.)
 
-Environment variables: `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-2.5-flash`), `LLM_PROVIDER`,
+Environment variables: `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), `LLM_PROVIDER`,
 `OPENAI_API_KEY`/`OPENAI_BASE_URL`/`OPENAI_MODEL`, `FORCE_OFFLINE`, `DB_PATH`.
 
 ## Docs

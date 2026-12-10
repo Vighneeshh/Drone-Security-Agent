@@ -1,0 +1,1 @@
+{"detections": [{"type": "person", "subtype": null, "color": null, "make": null, "model": null, "role": "intruder", "garment": "black balaclava", "state": null, "action": "scaling the fence", "threat_cue": "scaling the fence with balaclava", "confidence": 0.95}]}

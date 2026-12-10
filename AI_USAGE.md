@@ -23,3 +23,6 @@ anything you rejected.)*
 * A visit-gap rule split one parked car into two visits → caught by reasoning about patrol cadence.
 * Parser read "car door handles" as a vehicle and "parking lot" as an action → caught by a dump of all parses.
 * Offline F1 = 1.0 looked too good → added a held-out paraphrase scenario; offline F1 there is 0.56.
+* Planned model `gemini-2.5-flash` returned 404 for a new key, and `gemini-3.5-flash` hit the 20-requests/day free
+  quota → caught when the video preprocessing logged errors; listed the models the key can use, moved to
+  flash-lite and committed the LLM cache (DECISIONS 16).

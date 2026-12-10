@@ -1,0 +1,1 @@
+{"thought": "I will summarize the video using the summarize_video tool.", "action": "tool", "tool": "summarize_video", "args_json": "{}", "answer": null, "cited_frame_ids": []}

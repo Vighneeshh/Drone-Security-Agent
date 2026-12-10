@@ -1,0 +1,13 @@
+{
+ "title": "Real clip: aerial patrol over a parking lot",
+ "source_url": "https://www.pexels.com/video/aerial-footage-of-a-parking-lot-5587732/",
+ "license": "Pexels License (free to use), by Oleh Shtohryn",
+ "description": "Real aerial clip, sampled at 2.0 fps. Change detection sent 8 of 57 frames to the VLM (86% fewer calls). Telemetry is simulated (the clip has none).",
+ "fps": 2.0,
+ "sampled": 57,
+ "vlm_calls": 8,
+ "vlm_call_reduction": 0.86,
+ "one_sentence_summary": "Aerial security footage provides a high-angle view of a large outdoor parking lot filled with numerous parked cars, trucks, and vans.",
+ "diff_threshold": 12.0,
+ "yolo": null
+}

@@ -906,5 +906,965 @@
     }
    }
   ]
+ },
+ "llm": {
+  "mode": "llm",
+  "generated_at": "2026-12-11T00:13:24",
+  "overall": {
+   "precision": 0.841,
+   "recall": 1.0,
+   "f1": 0.914,
+   "tp": 37,
+   "fp": 7,
+   "fn": 0
+  },
+  "per_rule": {
+   "altitude_out_of_range": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   "baseline_anomaly": {
+    "precision": 0.667,
+    "recall": 1.0,
+    "f1": 0.8,
+    "tp": 8,
+    "fp": 4,
+    "fn": 0
+   },
+   "fire_smoke": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 2,
+    "fp": 0,
+    "fn": 0
+   },
+   "gate_left_open": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 2,
+    "fp": 0,
+    "fn": 0
+   },
+   "geofence_breach": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   "gps_lost": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   "high_wind": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 2,
+    "fp": 0,
+    "fn": 0
+   },
+   "loitering": {
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.857,
+    "tp": 3,
+    "fp": 1,
+    "fn": 0
+   },
+   "low_battery": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 2,
+    "fp": 0,
+    "fn": 0
+   },
+   "low_confidence_recheck": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   "repeat_visitor": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   "restricted_zone_night": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+   },
+   "suspicious_behaviour": {
+    "precision": 0.778,
+    "recall": 1.0,
+    "f1": 0.875,
+    "tp": 7,
+    "fp": 2,
+    "fn": 0
+   }
+  },
+  "severity_accuracy": 1.0,
+  "entity_accuracy": 1.0,
+  "zone_accuracy": 1.0,
+  "dedup": {
+   "raw_triggers": 86,
+   "alerts": 44,
+   "absorbed": 36
+  },
+  "latency_ms_mean": 841.419,
+  "frames": 329,
+  "llm_frames": 20,
+  "scenarios": [
+   {
+    "scenario": "holdout_paraphrase",
+    "frames": 55,
+    "expected": 12,
+    "raised": 18,
+    "tp": 12,
+    "fp": 6,
+    "fn": 0,
+    "per_rule": {
+     "gate_left_open": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "restricted_zone_night": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+     },
+     "suspicious_behaviour": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 0
+     },
+     "baseline_anomaly": {
+      "tp": 3,
+      "fp": 3,
+      "fn": 0
+     },
+     "fire_smoke": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "low_battery": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "loitering": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0
+     }
+    },
+    "matches": [
+     {
+      "rule_id": "gate_left_open",
+      "zone": "main_gate",
+      "expected_ts": "2026-12-09T21:58:00",
+      "raised_ts": "2026-12-09T21:58:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "restricted_zone_night",
+      "zone": "perimeter",
+      "expected_ts": "2026-12-09T23:20:00",
+      "raised_ts": "2026-12-09T23:20:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "suspicious_behaviour",
+      "zone": "perimeter",
+      "expected_ts": "2026-12-09T23:20:00",
+      "raised_ts": "2026-12-09T23:20:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "baseline_anomaly",
+      "zone": "perimeter",
+      "expected_ts": "2026-12-09T23:20:00",
+      "raised_ts": "2026-12-09T23:20:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "restricted_zone_night",
+      "zone": "roof",
+      "expected_ts": "2026-12-09T23:24:00",
+      "raised_ts": "2026-12-09T23:24:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "baseline_anomaly",
+      "zone": "main_gate",
+      "expected_ts": "2026-12-10T01:30:00",
+      "raised_ts": "2026-12-10T01:30:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "suspicious_behaviour",
+      "zone": "main_gate",
+      "expected_ts": "2026-12-10T01:30:00",
+      "raised_ts": "2026-12-10T01:30:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "fire_smoke",
+      "zone": "generator",
+      "expected_ts": "2026-12-10T03:05:00",
+      "raised_ts": "2026-12-10T03:05:00",
+      "expected_severity": "CRITICAL",
+      "raised_severity": "CRITICAL",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "low_battery",
+      "zone": null,
+      "expected_ts": "2026-12-10T03:07:00",
+      "raised_ts": "2026-12-10T03:07:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "baseline_anomaly",
+      "zone": "parking",
+      "expected_ts": "2026-12-10T04:10:00",
+      "raised_ts": "2026-12-10T04:10:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "suspicious_behaviour",
+      "zone": "parking",
+      "expected_ts": "2026-12-10T04:10:00",
+      "raised_ts": "2026-12-10T04:10:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "loitering",
+      "zone": "parking",
+      "expected_ts": "2026-12-10T04:13:00",
+      "raised_ts": "2026-12-10T04:13:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     }
+    ],
+    "false_positives": [
+     {
+      "rule_id": "suspicious_behaviour",
+      "zone": "roof",
+      "ts": "2026-12-09T23:24:00",
+      "message": "Intruder at Warehouse Roof: \"the same intruder now crouched on the warehouse roof near the skylight\" (23:24)."
+     },
+     {
+      "rule_id": "baseline_anomaly",
+      "zone": "roof",
+      "ts": "2026-12-09T23:24:00",
+      "message": "Intruder seen at Warehouse Roof at 23:24; people are normally seen 07:00-21:00 (learned from 7 days); this sighting is at 23:xx."
+     },
+     {
+      "rule_id": "suspicious_behaviour",
+      "zone": "parking",
+      "ts": "2026-12-10T04:10:00",
+      "message": "Intruder at Parking Lot: \"two figures loitering among the parked vehicles, faces covered\" (04:10)."
+     },
+     {
+      "rule_id": "baseline_anomaly",
+      "zone": "parking",
+      "ts": "2026-12-10T04:10:00",
+      "message": "Intruder seen at Parking Lot at 04:10; people are normally seen 07:00-21:00 (learned from 7 days); this sighting is at 04:xx."
+     },
+     {
+      "rule_id": "baseline_anomaly",
+      "zone": "parking",
+      "ts": "2026-12-10T04:10:00",
+      "message": "Car seen at Parking Lot at 04:10; vehicles are normally seen 07:00-19:00 (learned from 7 days); this sighting is at 04:xx."
+     },
+     {
+      "rule_id": "loitering",
+      "zone": "parking",
+      "ts": "2026-12-10T04:13:00",
+      "message": "Intruder loitering at Parking Lot, 04:13 (3 min)."
+     }
+    ],
+    "missed": [],
+    "entities": [
+     {
+      "label": "Ford Ranger",
+      "expected_visits": 1,
+      "found_entities": 1,
+      "visits": [
+       1
+      ],
+      "ok": true
+     }
+    ],
+    "zone_accuracy": 1.0,
+    "raw_triggers": 25,
+    "duplicates_absorbed": 7,
+    "latency_ms": {
+     "mean": 1291.168,
+     "p95": 4063.115
+    },
+    "llm_frames": 11,
+    "llm_stats": {
+     "calls": 13,
+     "cache_hits": 17,
+     "failures": 0,
+     "embed_calls": 0
+    },
+    "metrics": {
+     "precision": 0.667,
+     "recall": 1.0,
+     "f1": 0.8,
+     "tp": 12,
+     "fp": 6,
+     "fn": 0
+    }
+   },
+   {
+    "scenario": "mixed_chaos",
+    "frames": 54,
+    "expected": 10,
+    "raised": 11,
+    "tp": 10,
+    "fp": 1,
+    "fn": 0,
+    "per_rule": {
+     "gate_left_open": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "baseline_anomaly": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 0
+     },
+     "loitering": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "suspicious_behaviour": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+     },
+     "low_confidence_recheck": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "restricted_zone_night": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "high_wind": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     }
+    },
+    "matches": [
+     {
+      "rule_id": "gate_left_open",
+      "zone": "main_gate",
+      "expected_ts": "2026-12-09T20:05:00",
+      "raised_ts": "2026-12-09T20:05:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "baseline_anomaly",
+      "zone": "parking",
+      "expected_ts": "2026-12-09T22:30:00",
+      "raised_ts": "2026-12-09T22:30:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "baseline_anomaly",
+      "zone": "parking",
+      "expected_ts": "2026-12-09T22:30:00",
+      "raised_ts": "2026-12-09T22:30:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "loitering",
+      "zone": "parking",
+      "expected_ts": "2026-12-09T22:33:00",
+      "raised_ts": "2026-12-09T22:33:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "suspicious_behaviour",
+      "zone": "parking",
+      "expected_ts": "2026-12-09T22:33:00",
+      "raised_ts": "2026-12-09T22:33:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "low_confidence_recheck",
+      "zone": "perimeter",
+      "expected_ts": "2026-12-09T22:35:00",
+      "raised_ts": "2026-12-09T22:35:00",
+      "expected_severity": "INFO",
+      "raised_severity": "INFO",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "baseline_anomaly",
+      "zone": "main_gate",
+      "expected_ts": "2026-12-09T22:40:00",
+      "raised_ts": "2026-12-09T22:40:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "suspicious_behaviour",
+      "zone": "main_gate",
+      "expected_ts": "2026-12-09T22:40:00",
+      "raised_ts": "2026-12-09T22:40:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "restricted_zone_night",
+      "zone": "garage",
+      "expected_ts": "2026-12-09T22:44:00",
+      "raised_ts": "2026-12-09T22:44:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "high_wind",
+      "zone": null,
+      "expected_ts": "2026-12-09T23:10:00",
+      "raised_ts": "2026-12-09T23:10:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     }
+    ],
+    "false_positives": [
+     {
+      "rule_id": "baseline_anomaly",
+      "zone": "parking",
+      "ts": "2026-12-09T22:31:00",
+      "message": "Car seen at Parking Lot at 22:31; vehicles are normally seen 07:00-19:00 (learned from 7 days); this sighting is at 22:xx."
+     }
+    ],
+    "missed": [],
+    "entities": [
+     {
+      "label": "person in red jacket",
+      "expected_visits": 1,
+      "found_entities": 1,
+      "visits": [
+       1
+      ],
+      "ok": true
+     },
+     {
+      "label": "person in grey coat",
+      "expected_visits": 1,
+      "found_entities": 1,
+      "visits": [
+       1
+      ],
+      "ok": true
+     },
+     {
+      "label": "grey hatchback",
+      "expected_visits": 1,
+      "found_entities": 1,
+      "visits": [
+       1
+      ],
+      "ok": true
+     }
+    ],
+    "zone_accuracy": 1.0,
+    "raw_triggers": 15,
+    "duplicates_absorbed": 3,
+    "latency_ms": {
+     "mean": 1333.733,
+     "p95": 10043.568
+    },
+    "llm_frames": 3,
+    "llm_stats": {
+     "calls": 13,
+     "cache_hits": 1,
+     "failures": 0,
+     "embed_calls": 0
+    },
+    "metrics": {
+     "precision": 0.909,
+     "recall": 1.0,
+     "f1": 0.952,
+     "tp": 10,
+     "fp": 1,
+     "fn": 0
+    }
+   },
+   {
+    "scenario": "night_intruder",
+    "frames": 61,
+    "expected": 5,
+    "raised": 5,
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "per_rule": {
+     "baseline_anomaly": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "loitering": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "suspicious_behaviour": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "restricted_zone_night": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+     }
+    },
+    "matches": [
+     {
+      "rule_id": "baseline_anomaly",
+      "zone": "main_gate",
+      "expected_ts": "2026-12-09T23:58:00",
+      "raised_ts": "2026-12-09T23:58:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "loitering",
+      "zone": "main_gate",
+      "expected_ts": "2026-12-10T00:00:00",
+      "raised_ts": "2026-12-10T00:00:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "suspicious_behaviour",
+      "zone": "main_gate",
+      "expected_ts": "2026-12-10T00:05:00",
+      "raised_ts": "2026-12-10T00:05:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "restricted_zone_night",
+      "zone": "perimeter",
+      "expected_ts": "2026-12-10T00:09:00",
+      "raised_ts": "2026-12-10T00:09:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "restricted_zone_night",
+      "zone": "garage",
+      "expected_ts": "2026-12-10T00:12:00",
+      "raised_ts": "2026-12-10T00:12:00",
+      "expected_severity": "CRITICAL",
+      "raised_severity": "CRITICAL",
+      "severity_ok": true
+     }
+    ],
+    "false_positives": [],
+    "missed": [],
+    "entities": [
+     {
+      "label": "person in dark hoodie",
+      "expected_visits": 1,
+      "found_entities": 1,
+      "visits": [
+       1
+      ],
+      "ok": true
+     }
+    ],
+    "zone_accuracy": 1.0,
+    "raw_triggers": 26,
+    "duplicates_absorbed": 19,
+    "latency_ms": {
+     "mean": 451.349,
+     "p95": 2096.578
+    },
+    "llm_frames": 0,
+    "llm_stats": {
+     "calls": 7,
+     "cache_hits": 1,
+     "failures": 0,
+     "embed_calls": 0
+    },
+    "metrics": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 5,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   {
+    "scenario": "normal_day",
+    "frames": 49,
+    "expected": 0,
+    "raised": 0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "per_rule": {},
+    "matches": [],
+    "false_positives": [],
+    "missed": [],
+    "entities": [
+     {
+      "label": "white Toyota Corolla",
+      "expected_visits": 1,
+      "found_entities": 1,
+      "visits": [
+       1
+      ],
+      "ok": true
+     },
+     {
+      "label": "grey Honda Civic",
+      "expected_visits": 1,
+      "found_entities": 1,
+      "visits": [
+       1
+      ],
+      "ok": true
+     }
+    ],
+    "zone_accuracy": 1.0,
+    "raw_triggers": 0,
+    "duplicates_absorbed": 0,
+    "latency_ms": {
+     "mean": 64.072,
+     "p95": 0.937
+    },
+    "llm_frames": 1,
+    "llm_stats": {
+     "calls": 1,
+     "cache_hits": 0,
+     "failures": 0,
+     "embed_calls": 0
+    },
+    "metrics": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   {
+    "scenario": "repeat_vehicle",
+    "frames": 54,
+    "expected": 4,
+    "raised": 4,
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "per_rule": {
+     "baseline_anomaly": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "repeat_visitor": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "suspicious_behaviour": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "restricted_zone_night": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     }
+    },
+    "matches": [
+     {
+      "rule_id": "baseline_anomaly",
+      "zone": "main_gate",
+      "expected_ts": "2026-12-10T02:10:00",
+      "raised_ts": "2026-12-10T02:10:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "repeat_visitor",
+      "zone": "main_gate",
+      "expected_ts": "2026-12-10T02:10:00",
+      "raised_ts": "2026-12-10T02:10:00",
+      "expected_severity": "LOW",
+      "raised_severity": "LOW",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "suspicious_behaviour",
+      "zone": "main_gate",
+      "expected_ts": "2026-12-10T02:10:00",
+      "raised_ts": "2026-12-10T02:10:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "restricted_zone_night",
+      "zone": "garage",
+      "expected_ts": "2026-12-10T02:13:00",
+      "raised_ts": "2026-12-10T02:13:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     }
+    ],
+    "false_positives": [],
+    "missed": [],
+    "entities": [
+     {
+      "label": "blue Ford F150",
+      "expected_visits": 3,
+      "found_entities": 1,
+      "visits": [
+       3
+      ],
+      "ok": true
+     },
+     {
+      "label": "red Ford F150",
+      "expected_visits": 1,
+      "found_entities": 1,
+      "visits": [
+       1
+      ],
+      "ok": true
+     }
+    ],
+    "zone_accuracy": 1.0,
+    "raw_triggers": 6,
+    "duplicates_absorbed": 2,
+    "latency_ms": {
+     "mean": 291.346,
+     "p95": 1.514
+    },
+    "llm_frames": 0,
+    "llm_stats": {
+     "calls": 3,
+     "cache_hits": 0,
+     "failures": 0,
+     "embed_calls": 0
+    },
+    "metrics": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 4,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   {
+    "scenario": "safety_emergency",
+    "frames": 56,
+    "expected": 6,
+    "raised": 6,
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "per_rule": {
+     "fire_smoke": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "low_battery": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "high_wind": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "geofence_breach": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "gps_lost": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "altitude_out_of_range": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     }
+    },
+    "matches": [
+     {
+      "rule_id": "fire_smoke",
+      "zone": "generator",
+      "expected_ts": "2026-12-09T14:20:00",
+      "raised_ts": "2026-12-09T14:20:00",
+      "expected_severity": "CRITICAL",
+      "raised_severity": "CRITICAL",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "low_battery",
+      "zone": null,
+      "expected_ts": "2026-12-09T14:24:00",
+      "raised_ts": "2026-12-09T14:24:00",
+      "expected_severity": "CRITICAL",
+      "raised_severity": "CRITICAL",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "high_wind",
+      "zone": null,
+      "expected_ts": "2026-12-09T14:35:00",
+      "raised_ts": "2026-12-09T14:35:00",
+      "expected_severity": "CRITICAL",
+      "raised_severity": "CRITICAL",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "geofence_breach",
+      "zone": null,
+      "expected_ts": "2026-12-09T14:40:00",
+      "raised_ts": "2026-12-09T14:40:00",
+      "expected_severity": "HIGH",
+      "raised_severity": "HIGH",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "gps_lost",
+      "zone": null,
+      "expected_ts": "2026-12-09T15:10:00",
+      "raised_ts": "2026-12-09T15:10:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     },
+     {
+      "rule_id": "altitude_out_of_range",
+      "zone": null,
+      "expected_ts": "2026-12-09T15:40:00",
+      "raised_ts": "2026-12-09T15:40:00",
+      "expected_severity": "MEDIUM",
+      "raised_severity": "MEDIUM",
+      "severity_ok": true
+     }
+    ],
+    "false_positives": [],
+    "missed": [],
+    "entities": [],
+    "zone_accuracy": 1.0,
+    "raw_triggers": 14,
+    "duplicates_absorbed": 5,
+    "latency_ms": {
+     "mean": 1616.848,
+     "p95": 11965.759
+    },
+    "llm_frames": 5,
+    "llm_stats": {
+     "calls": 14,
+     "cache_hits": 0,
+     "failures": 0,
+     "embed_calls": 0
+    },
+    "metrics": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 6,
+     "fp": 0,
+     "fn": 0
+    }
+   }
+  ]
  }
 }

@@ -1,0 +1,1 @@
+{"detections": [{"type": "person", "subtype": null, "color": null, "make": null, "model": null, "role": "intruder", "garment": null, "state": "crouched", "action": "crouched on the warehouse roof", "threat_cue": "crouched on warehouse roof", "confidence": 0.95}]}

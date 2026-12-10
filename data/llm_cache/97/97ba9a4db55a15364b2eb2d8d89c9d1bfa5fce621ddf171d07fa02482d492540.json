@@ -1,0 +1,1 @@
+{"thought": "I need to check for people near the garage at night using natural language search or frame queries.", "action": "tool", "tool": "search_frames", "args_json": "{\"query\": \"person near the garage at night\"}", "answer": null, "cited_frame_ids": []}

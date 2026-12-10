@@ -1,0 +1,1 @@
+{"detections": [{"type": "vehicle", "subtype": "truck", "color": "dark green", "make": "Ford", "model": "Ranger", "role": null, "garment": null, "state": null, "action": "crawling past entrance", "threat_cue": "lights switched off at night", "confidence": 0.95}]}

@@ -32,6 +32,8 @@ class LLMClient:
         self._fail_streak = 0
         self._open_until = 0.0
         self._lock = threading.Lock()
+        self._pace_lock = threading.Lock()
+        self._next_slot = 0.0
         self._gemini = None
         if self.enabled and settings.llm_provider == "gemini":
             from google import genai
@@ -73,6 +75,21 @@ class LLMClient:
                     self._fail_streak = 0
                     log.warning("LLM circuit open for 60 s")
 
+    def _pace(self, max_wait_s: float = 12.0) -> bool:
+        """Client-side rate limit: space calls `llm_min_interval_s` apart (free tier: 15 req/min).
+
+        Returns False (caller falls back to offline) instead of queueing a user request for too long.
+        """
+        with self._pace_lock:
+            now = time.time()
+            slot = max(now, self._next_slot)
+            if slot - now > max_wait_s:
+                return False
+            self._next_slot = slot + self.s.llm_min_interval_s
+        if slot > now:
+            time.sleep(slot - now)
+        return True
+
     # ---- structured generation ------------------------------------------
     def json(self, purpose: str, system: str, prompt: str, schema: Type[BaseModel]) -> Optional[dict]:
         """Return a dict matching `schema`, or None (cache miss + LLM unavailable/failing)."""
@@ -85,6 +102,8 @@ class LLMClient:
         if not self.available:
             return None
         for attempt in range(self.s.llm_max_retries + 1):
+            if not self._pace():
+                return None
             try:
                 self.stats["calls"] += 1
                 raw = self._gemini_json(system, prompt, schema) if self._gemini else self._openai_json(system, prompt, schema)
@@ -111,7 +130,7 @@ class LLMClient:
             system_instruction=system, response_mime_type="application/json", response_schema=schema,
             temperature=0.2, http_options=types.HttpOptions(timeout=int(self.s.llm_timeout_s * 1000)),
         )
-        if "2.5-flash" in self.model:
+        if "2.5-flash" in self.model:  # older models: disable thinking for latency
             cfg["thinking_config"] = types.ThinkingConfig(thinking_budget=0)  # latency over depth here
         resp = self._gemini.models.generate_content(model=self.model, contents=prompt,
                                                     config=types.GenerateContentConfig(**cfg))

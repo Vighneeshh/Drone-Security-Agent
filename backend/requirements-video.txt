@@ -1,4 +1,4 @@
 # Only for scripts/preprocess_video.py (run locally, never in the container)
 -r requirements.txt
-opencv-python-headless>=4.10
+opencv-python-headless==5.1.0.95
 # optional first-pass detector:  pip install ultralytics
