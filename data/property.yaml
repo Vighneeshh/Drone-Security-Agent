@@ -1,0 +1,27 @@
+# Property zone map for the simulated site ("Riverside Logistics Yard").
+# Geometry is in local metres: x = east, y = north, origin = south-west corner.
+# The origin is anchored to a lat/lon so telemetry (lat/lon) can be projected
+# into this frame. Zones are axis-aligned rectangles checked in priority order
+# (first match wins); "perimeter" is a band along the boundary.
+site:
+  name: Riverside Logistics Yard
+  site_id: site-001
+  origin: {lat: 21.250000, lon: 81.630000}
+  boundary: {x_min: 0, y_min: 0, x_max: 200, y_max: 140}
+  geofence_buffer_m: 30          # drone may fly this far outside the boundary
+  altitude_m: {min: 20, max: 80} # allowed operating band
+  dock: {x: 15, y: 125}
+camera:
+  # The camera looks ahead of the drone. The centre of the image hits the
+  # ground at alt / tan(pitch) metres along the heading.
+  gimbal_pitch_deg: 60           # degrees below the horizon
+zones:
+  - {id: main_gate,  name: Main Gate,        x_min: 85,  y_min: 0,   x_max: 115, y_max: 18,  restricted_at_night: false}
+  - {id: garage,     name: Garage,           x_min: 120, y_min: 20,  x_max: 165, y_max: 52,  restricted_at_night: true}
+  - {id: generator,  name: Generator Shed,   x_min: 160, y_min: 60,  x_max: 185, y_max: 82,  restricted_at_night: true}
+  - {id: parking,    name: Parking Lot,      x_min: 15,  y_min: 18,  x_max: 80,  y_max: 55,  restricted_at_night: false}
+  - {id: roof,       name: Warehouse Roof,   x_min: 60,  y_min: 62,  x_max: 140, y_max: 110, restricted_at_night: true}
+  - {id: dock,       name: Drone Dock,       x_min: 8,   y_min: 118, x_max: 25,  y_max: 132, restricted_at_night: false}
+  - {id: garden,     name: Garden,           x_min: 15,  y_min: 62,  x_max: 55,  y_max: 115, restricted_at_night: false}
+  - {id: perimeter,  name: Perimeter Fence,  band_m: 10, restricted_at_night: true}
+  - {id: yard,       name: Open Yard,        default: true, restricted_at_night: false}

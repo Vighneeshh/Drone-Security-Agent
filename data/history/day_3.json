@@ -1,0 +1,710 @@
+{
+ "name": "history_3",
+ "frames": [
+  {
+   "frame_id": 1,
+   "ts": "2026-12-04T06:05:00",
+   "description": "empty road outside the main gate",
+   "telemetry": {
+    "lat": 21.250342,
+    "lon": 81.6309769,
+    "alt_m": 40.0,
+    "heading": 177.6,
+    "battery_pct": 94.5,
+    "wind_mps": 4.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 2,
+   "ts": "2026-12-04T06:50:00",
+   "description": "garage forecourt empty",
+   "telemetry": {
+    "lat": 21.2504522,
+    "lon": 81.6311475,
+    "alt_m": 40.0,
+    "heading": 135.9,
+    "battery_pct": 45.0,
+    "wind_mps": 2.7,
+    "gps_fix": true
+   },
+   "_zone_truth": "garage"
+  },
+  {
+   "frame_id": 3,
+   "ts": "2026-12-04T07:29:00",
+   "description": "main gate closed, no one around",
+   "telemetry": {
+    "lat": 21.2502751,
+    "lon": 81.6309149,
+    "alt_m": 40.0,
+    "heading": 187.3,
+    "battery_pct": 68.1,
+    "wind_mps": 5.1,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 4,
+   "ts": "2026-12-04T07:42:00",
+   "description": "staff member in hi-vis vest walking from the parking lot",
+   "telemetry": {
+    "lat": 21.250478,
+    "lon": 81.6307682,
+    "alt_m": 40.0,
+    "heading": 230.4,
+    "battery_pct": 53.8,
+    "wind_mps": 3.2,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 5,
+   "ts": "2026-12-04T07:46:00",
+   "description": "white Toyota Corolla entering through the main gate",
+   "telemetry": {
+    "lat": 21.2503191,
+    "lon": 81.630916,
+    "alt_m": 40.0,
+    "heading": 188.2,
+    "battery_pct": 49.4,
+    "wind_mps": 2.8,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 6,
+   "ts": "2026-12-04T08:08:00",
+   "description": "warehouse roof clear, solar panels intact",
+   "telemetry": {
+    "lat": 21.2506359,
+    "lon": 81.6308308,
+    "alt_m": 40.0,
+    "heading": 273.3,
+    "battery_pct": 91.2,
+    "wind_mps": 4.7,
+    "gps_fix": true
+   },
+   "_zone_truth": "roof"
+  },
+  {
+   "frame_id": 7,
+   "ts": "2026-12-04T08:50:00",
+   "description": "gardener in green overalls mowing the lawn",
+   "telemetry": {
+    "lat": 21.2506017,
+    "lon": 81.6305085,
+    "alt_m": 40.0,
+    "heading": 266.3,
+    "battery_pct": 45.0,
+    "wind_mps": 4.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 8,
+   "ts": "2026-12-04T09:00:00",
+   "description": "gardener in green overalls trimming hedges",
+   "telemetry": {
+    "lat": 21.2508289,
+    "lon": 81.6306705,
+    "alt_m": 40.0,
+    "heading": 306.2,
+    "battery_pct": 100.0,
+    "wind_mps": 4.6,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 9,
+   "ts": "2026-12-04T09:23:00",
+   "description": "garden empty, sprinklers off",
+   "telemetry": {
+    "lat": 21.2507821,
+    "lon": 81.6306885,
+    "alt_m": 40.0,
+    "heading": 300.8,
+    "battery_pct": 74.7,
+    "wind_mps": 3.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 10,
+   "ts": "2026-12-04T10:03:00",
+   "description": "white delivery van leaving through the main gate",
+   "telemetry": {
+    "lat": 21.2502494,
+    "lon": 81.6309465,
+    "alt_m": 40.0,
+    "heading": 182.4,
+    "battery_pct": 96.7,
+    "wind_mps": 4.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 11,
+   "ts": "2026-12-04T10:11:00",
+   "description": "courier in brown uniform carrying a package at the main gate",
+   "telemetry": {
+    "lat": 21.2502659,
+    "lon": 81.6308961,
+    "alt_m": 40.0,
+    "heading": 189.9,
+    "battery_pct": 87.9,
+    "wind_mps": 5.0,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 12,
+   "ts": "2026-12-04T10:22:00",
+   "description": "white delivery van stopped at the main gate",
+   "telemetry": {
+    "lat": 21.2503335,
+    "lon": 81.6309241,
+    "alt_m": 40.0,
+    "heading": 187.2,
+    "battery_pct": 75.8,
+    "wind_mps": 4.2,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 13,
+   "ts": "2026-12-04T10:40:00",
+   "description": "main gate closed, no one around",
+   "telemetry": {
+    "lat": 21.250297,
+    "lon": 81.6309836,
+    "alt_m": 40.0,
+    "heading": 176.8,
+    "battery_pct": 56.0,
+    "wind_mps": 4.1,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 14,
+   "ts": "2026-12-04T11:24:00",
+   "description": "fence line clear",
+   "telemetry": {
+    "lat": 21.251052,
+    "lon": 81.6312831,
+    "alt_m": 40.0,
+    "heading": 35.1,
+    "battery_pct": 73.6,
+    "wind_mps": 3.1,
+    "gps_fix": true
+   },
+   "_zone_truth": "perimeter"
+  },
+  {
+   "frame_id": 15,
+   "ts": "2026-12-04T12:08:00",
+   "description": "perimeter fence intact, no movement",
+   "telemetry": {
+    "lat": 21.2504317,
+    "lon": 81.6302519,
+    "alt_m": 40.0,
+    "heading": 253.5,
+    "battery_pct": 91.2,
+    "wind_mps": 3.9,
+    "gps_fix": true
+   },
+   "_zone_truth": "perimeter"
+  },
+  {
+   "frame_id": 16,
+   "ts": "2026-12-04T12:21:00",
+   "description": "grey Honda Civic parked next to the white Toyota Corolla",
+   "telemetry": {
+    "lat": 21.2504949,
+    "lon": 81.6304115,
+    "alt_m": 40.0,
+    "heading": 255.4,
+    "battery_pct": 76.9,
+    "wind_mps": 2.6,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 17,
+   "ts": "2026-12-04T12:46:00",
+   "description": "grey Honda Civic entering through the main gate",
+   "telemetry": {
+    "lat": 21.2503154,
+    "lon": 81.6310233,
+    "alt_m": 40.0,
+    "heading": 170.0,
+    "battery_pct": 49.4,
+    "wind_mps": 5.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 18,
+   "ts": "2026-12-04T12:55:00",
+   "description": "staff member in hi-vis vest opening the garage door",
+   "telemetry": {
+    "lat": 21.250427,
+    "lon": 81.631328,
+    "alt_m": 40.0,
+    "heading": 120.7,
+    "battery_pct": 39.5,
+    "wind_mps": 2.1,
+    "gps_fix": true
+   },
+   "_zone_truth": "garage"
+  },
+  {
+   "frame_id": 19,
+   "ts": "2026-12-04T13:33:00",
+   "description": "empty road outside the main gate",
+   "telemetry": {
+    "lat": 21.2502599,
+    "lon": 81.6310113,
+    "alt_m": 40.0,
+    "heading": 173.2,
+    "battery_pct": 63.7,
+    "wind_mps": 5.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 20,
+   "ts": "2026-12-04T13:57:00",
+   "description": "staff member in hi-vis vest checking the main gate",
+   "telemetry": {
+    "lat": 21.250271,
+    "lon": 81.630999,
+    "alt_m": 40.0,
+    "heading": 174.8,
+    "battery_pct": 37.3,
+    "wind_mps": 4.6,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 21,
+   "ts": "2026-12-04T14:13:00",
+   "description": "open yard empty",
+   "telemetry": {
+    "lat": 21.2507105,
+    "lon": 81.6309638,
+    "alt_m": 40.0,
+    "heading": 180.0,
+    "battery_pct": 85.7,
+    "wind_mps": 2.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "yard"
+  },
+  {
+   "frame_id": 22,
+   "ts": "2026-12-04T14:57:00",
+   "description": "garden empty, sprinklers off",
+   "telemetry": {
+    "lat": 21.2508922,
+    "lon": 81.6304803,
+    "alt_m": 40.0,
+    "heading": 300.3,
+    "battery_pct": 37.3,
+    "wind_mps": 2.7,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 23,
+   "ts": "2026-12-04T15:38:00",
+   "description": "garden empty, sprinklers off",
+   "telemetry": {
+    "lat": 21.2508184,
+    "lon": 81.6306278,
+    "alt_m": 40.0,
+    "heading": 301.2,
+    "battery_pct": 58.2,
+    "wind_mps": 4.8,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 24,
+   "ts": "2026-12-04T16:23:00",
+   "description": "maintenance worker in orange vest inspecting solar panels on the roof",
+   "telemetry": {
+    "lat": 21.250647,
+    "lon": 81.6308301,
+    "alt_m": 40.0,
+    "heading": 278.3,
+    "battery_pct": 74.7,
+    "wind_mps": 4.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "roof"
+  },
+  {
+   "frame_id": 25,
+   "ts": "2026-12-04T16:51:00",
+   "description": "cat sitting on the garden wall",
+   "telemetry": {
+    "lat": 21.2508117,
+    "lon": 81.6306806,
+    "alt_m": 40.0,
+    "heading": 304.7,
+    "battery_pct": 43.9,
+    "wind_mps": 4.9,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 26,
+   "ts": "2026-12-04T17:33:00",
+   "description": "warehouse roof clear, solar panels intact",
+   "telemetry": {
+    "lat": 21.2507506,
+    "lon": 81.6310221,
+    "alt_m": 40.0,
+    "heading": 24.0,
+    "battery_pct": 63.7,
+    "wind_mps": 2.6,
+    "gps_fix": true
+   },
+   "_zone_truth": "roof"
+  },
+  {
+   "frame_id": 27,
+   "ts": "2026-12-04T18:04:00",
+   "description": "main gate closed and locked for the night",
+   "telemetry": {
+    "lat": 21.2502496,
+    "lon": 81.6308937,
+    "alt_m": 40.0,
+    "heading": 189.8,
+    "battery_pct": 95.6,
+    "wind_mps": 2.0,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 28,
+   "ts": "2026-12-04T18:13:00",
+   "description": "grey Honda Civic leaving through the main gate",
+   "telemetry": {
+    "lat": 21.2502589,
+    "lon": 81.6309581,
+    "alt_m": 40.0,
+    "heading": 180.8,
+    "battery_pct": 85.7,
+    "wind_mps": 5.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 29,
+   "ts": "2026-12-04T18:56:00",
+   "description": "perimeter fence intact, no movement",
+   "telemetry": {
+    "lat": 21.2506418,
+    "lon": 81.6316666,
+    "alt_m": 40.0,
+    "heading": 88.9,
+    "battery_pct": 38.4,
+    "wind_mps": 2.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "perimeter"
+  },
+  {
+   "frame_id": 30,
+   "ts": "2026-12-04T19:39:00",
+   "description": "generator shed quiet, no smoke",
+   "telemetry": {
+    "lat": 21.2506566,
+    "lon": 81.6314341,
+    "alt_m": 40.0,
+    "heading": 86.4,
+    "battery_pct": 57.1,
+    "wind_mps": 2.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "generator"
+  },
+  {
+   "frame_id": 31,
+   "ts": "2026-12-04T20:16:00",
+   "description": "empty road outside the main gate",
+   "telemetry": {
+    "lat": 21.2503034,
+    "lon": 81.6310119,
+    "alt_m": 40.0,
+    "heading": 172.2,
+    "battery_pct": 82.4,
+    "wind_mps": 2.2,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 32,
+   "ts": "2026-12-04T20:30:00",
+   "description": "security guard in black uniform checking the main gate",
+   "telemetry": {
+    "lat": 21.2502599,
+    "lon": 81.6309179,
+    "alt_m": 40.0,
+    "heading": 186.6,
+    "battery_pct": 67.0,
+    "wind_mps": 5.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 33,
+   "ts": "2026-12-04T20:53:00",
+   "description": "generator shed quiet, no smoke",
+   "telemetry": {
+    "lat": 21.2505958,
+    "lon": 81.63137,
+    "alt_m": 40.0,
+    "heading": 95.0,
+    "battery_pct": 41.7,
+    "wind_mps": 4.8,
+    "gps_fix": true
+   },
+   "_zone_truth": "generator"
+  },
+  {
+   "frame_id": 34,
+   "ts": "2026-12-04T21:05:00",
+   "description": "cat crossing the lawn",
+   "telemetry": {
+    "lat": 21.2508586,
+    "lon": 81.6305397,
+    "alt_m": 40.0,
+    "heading": 300.2,
+    "battery_pct": 94.5,
+    "wind_mps": 4.6,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 35,
+   "ts": "2026-12-04T21:38:00",
+   "description": "garden empty, sprinklers off",
+   "telemetry": {
+    "lat": 21.2508035,
+    "lon": 81.6304055,
+    "alt_m": 40.0,
+    "heading": 288.6,
+    "battery_pct": 58.2,
+    "wind_mps": 3.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 36,
+   "ts": "2026-12-04T22:13:00",
+   "description": "parking lot quiet, no movement",
+   "telemetry": {
+    "lat": 21.250543,
+    "lon": 81.6308581,
+    "alt_m": 40.0,
+    "heading": 228.9,
+    "battery_pct": 85.7,
+    "wind_mps": 3.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 37,
+   "ts": "2026-12-04T22:49:00",
+   "description": "parking lot quiet, no movement",
+   "telemetry": {
+    "lat": 21.2505557,
+    "lon": 81.6308579,
+    "alt_m": 40.0,
+    "heading": 233.5,
+    "battery_pct": 46.1,
+    "wind_mps": 3.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 38,
+   "ts": "2026-12-04T23:29:00",
+   "description": "garden empty, sprinklers off",
+   "telemetry": {
+    "lat": 21.2508307,
+    "lon": 81.6306103,
+    "alt_m": 40.0,
+    "heading": 301.5,
+    "battery_pct": 68.1,
+    "wind_mps": 3.8,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 39,
+   "ts": "2026-12-05T00:04:00",
+   "description": "generator shed quiet, no smoke",
+   "telemetry": {
+    "lat": 21.2505932,
+    "lon": 81.6314384,
+    "alt_m": 40.0,
+    "heading": 94.6,
+    "battery_pct": 95.6,
+    "wind_mps": 4.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "generator"
+  },
+  {
+   "frame_id": 40,
+   "ts": "2026-12-05T00:39:00",
+   "description": "parking lot quiet, no movement",
+   "telemetry": {
+    "lat": 21.2503583,
+    "lon": 81.6305414,
+    "alt_m": 40.0,
+    "heading": 235.5,
+    "battery_pct": 57.1,
+    "wind_mps": 5.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 41,
+   "ts": "2026-12-05T01:21:00",
+   "description": "garden empty, sprinklers off",
+   "telemetry": {
+    "lat": 21.2507236,
+    "lon": 81.6304563,
+    "alt_m": 40.0,
+    "heading": 281.3,
+    "battery_pct": 76.9,
+    "wind_mps": 2.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 42,
+   "ts": "2026-12-05T02:02:00",
+   "description": "open yard empty",
+   "telemetry": {
+    "lat": 21.2507105,
+    "lon": 81.6309638,
+    "alt_m": 40.0,
+    "heading": 180.0,
+    "battery_pct": 97.8,
+    "wind_mps": 4.6,
+    "gps_fix": true
+   },
+   "_zone_truth": "yard"
+  },
+  {
+   "frame_id": 43,
+   "ts": "2026-12-05T02:41:00",
+   "description": "garden empty, sprinklers off",
+   "telemetry": {
+    "lat": 21.2508719,
+    "lon": 81.6304461,
+    "alt_m": 40.0,
+    "heading": 296.7,
+    "battery_pct": 54.9,
+    "wind_mps": 2.6,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 44,
+   "ts": "2026-12-05T03:23:00",
+   "description": "garage forecourt empty",
+   "telemetry": {
+    "lat": 21.2505147,
+    "lon": 81.631276,
+    "alt_m": 40.0,
+    "heading": 111.4,
+    "battery_pct": 74.7,
+    "wind_mps": 3.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "garage"
+  },
+  {
+   "frame_id": 45,
+   "ts": "2026-12-05T04:08:00",
+   "description": "parking lot quiet, no movement",
+   "telemetry": {
+    "lat": 21.2503998,
+    "lon": 81.6308266,
+    "alt_m": 40.0,
+    "heading": 209.2,
+    "battery_pct": 91.2,
+    "wind_mps": 2.6,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 46,
+   "ts": "2026-12-05T04:48:00",
+   "description": "garden empty, sprinklers off",
+   "telemetry": {
+    "lat": 21.2507708,
+    "lon": 81.6306665,
+    "alt_m": 40.0,
+    "heading": 297.1,
+    "battery_pct": 47.2,
+    "wind_mps": 2.9,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 47,
+   "ts": "2026-12-05T05:25:00",
+   "description": "parking lot quiet, no movement",
+   "telemetry": {
+    "lat": 21.2503753,
+    "lon": 81.6304087,
+    "alt_m": 40.0,
+    "heading": 243.9,
+    "battery_pct": 72.5,
+    "wind_mps": 4.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  }
+ ]
+}

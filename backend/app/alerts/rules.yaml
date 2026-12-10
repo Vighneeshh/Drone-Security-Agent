@@ -1,0 +1,196 @@
+# Drone Security Analyst: alert rules (Layer 1, deterministic).
+#
+# First draft generated with Claude Code from the assignment brief, then reviewed
+# and tuned against the scenario ground truth (see DECISIONS.md / AI_USAGE.md).
+#
+# Each rule:
+#   scope      detection (evaluated per detected object) | telemetry (once per frame)
+#   when       ALL conditions must hold. Keys are context fields with an optional
+#              suffix: _gte _lte _gt _lt _in _not_in. Special keys: hours (window),
+#              keywords_any (words in the frame text), any_of (list of condition sets).
+#   severity   initial severity; escalate[] raises it while the condition persists
+#   dedup_by   entity | zone | entity_zone | global: what makes two triggers "the same" alert
+#   cooldown_min  re-triggers within this window update the open alert instead of a new one
+#
+# Context fields: object, subtype, zone, restricted, confidence, action, dwell_min,
+# visit_count, new_visit, anomaly, state, state_min, threat_cue, battery_pct,
+# wind_mps, alt_m, gps_lost, geofence_breach.
+
+night: &night ["22:00", "06:00"]
+
+rules:
+  # ---------------- safety: scene ----------------
+  - id: fire_smoke
+    category: safety
+    scope: detection
+    title: Fire / smoke detected
+    when: {object: hazard, confidence_gte: 0.6}
+    severity: CRITICAL
+    dedup_by: zone
+    cooldown_min: 30
+    message: "{label_cap} detected at {zone_name}, {time}."
+    recommendation: "Call the fire service now and send the on-site guard to {zone_name} with an extinguisher. Keep the drone on station upwind to stream the scene to responders."
+
+  - id: gate_left_open
+    category: safety
+    scope: detection
+    title: Gate left open
+    when: {object: gate, state: open, state_min_gte: 15}
+    severity: MEDIUM
+    escalate:
+      - {when: {state_min_gte: 30}, severity: HIGH}
+    dedup_by: zone
+    cooldown_min: 60
+    message: "{zone_name} has been open for {state_min:.0f} min ({time})."
+    recommendation: "Ask the duty guard to close and lock {zone_name}. If nobody on staff left it open, review the last hour of footage for who passed through."
+
+  # ---------------- security ----------------
+  - id: loitering
+    category: security
+    scope: detection
+    title: Person loitering
+    when:
+      object: person
+      zone_in: [main_gate, garage, generator, perimeter, parking, roof]
+      hours: *night
+      dwell_min_gte: 2
+      confidence_gte: 0.6
+    severity: MEDIUM
+    escalate:
+      - {when: {dwell_min_gte: 5}, severity: HIGH}
+    dedup_by: entity
+    cooldown_min: 15
+    message: "{label_cap} loitering at {zone_name}, {time} ({dwell_min:.0f} min)."
+    recommendation: "Turn on the floodlights and the PA warning at {zone_name}; send a guard to check. Keep the drone tracking the person."
+
+  - id: restricted_zone_night
+    category: security
+    scope: detection
+    title: Restricted zone entered after hours
+    when:
+      object_in: [person, vehicle]
+      restricted: true
+      hours: *night
+      confidence_gte: 0.6
+    severity: HIGH
+    escalate:
+      - {when: {dwell_min_gte: 3}, severity: CRITICAL}
+    dedup_by: entity_zone
+    cooldown_min: 20
+    message: "{label_cap} inside restricted area {zone_name} at {time}."
+    recommendation: "Possible intrusion: send the guard to {zone_name} now and get ready to call the police. Lock down remote-controlled doors and keep the drone streaming."
+
+  - id: suspicious_behaviour
+    category: security
+    scope: detection
+    title: Suspicious behaviour
+    when:
+      object_in: [person, vehicle]
+      confidence_gte: 0.6
+      any_of:
+        - keywords_any: [climbing, trying, latch, forcing, prying, crowbar, breaking, tampering, flashlight,
+                         headlights off, no number plates, no plates, masked, cutting, hiding]
+        - {threat_cue: true}   # set by LLM perception when it spots a cue the keywords miss
+    severity: HIGH
+    dedup_by: entity
+    cooldown_min: 20
+    message: "{label_cap} at {zone_name}: \"{text}\" ({time})."
+    recommendation: "Behaviour suggests tampering or casing the site. Send a guard, save the clip as evidence and keep the drone on the subject."
+
+  - id: baseline_anomaly
+    category: security
+    scope: detection
+    title: Outside normal pattern
+    when: {object_in: [person, vehicle], anomaly: true, confidence_gte: 0.6}
+    severity: MEDIUM
+    dedup_by: entity
+    cooldown_min: 120
+    message: "{label_cap} seen at {zone_name} at {time}; {baseline_expl}."
+    recommendation: "Unusual for this site. Verify against the visitor and delivery schedule; if nobody is expected, treat it as a possible intrusion."
+
+  - id: repeat_visitor
+    category: security
+    scope: detection
+    title: Repeat visitor
+    when: {object: vehicle, visit_count_gte: 3, new_visit: true}
+    severity: LOW
+    dedup_by: entity
+    cooldown_min: 1440
+    message: "{label_cap} has entered {visit_count} times in 24 h (latest {time})."
+    recommendation: "Check whether this vehicle is a known contractor. Repeated visits at odd hours can mean someone is casing the site."
+
+  - id: low_confidence_recheck
+    category: security
+    scope: detection
+    title: Ambiguous detection
+    when: {object_in: [person, vehicle, animal], confidence_lt: 0.6}
+    severity: INFO
+    dedup_by: zone
+    cooldown_min: 10
+    message: "Unclear {object} near {zone_name} at {time}: \"{text}\"."
+    recommendation: "Re-scan {zone_name} at a lower altitude with the spotlight before escalating."
+
+  # ---------------- safety: drone telemetry ----------------
+  - id: low_battery
+    category: safety
+    scope: telemetry
+    title: Drone battery low
+    when: {battery_pct_lte: 25}
+    severity: MEDIUM
+    escalate:
+      - {when: {battery_pct_lte: 20}, severity: HIGH}
+      - {when: {battery_pct_lte: 15}, severity: CRITICAL}
+    dedup_by: global
+    cooldown_min: 30
+    message: "Drone battery at {battery_pct:.0f}% ({time})."
+    recommendation: "Return to dock now; a second drone or fixed cameras should cover {zone_name} while it charges."
+
+  - id: high_wind
+    category: safety
+    scope: telemetry
+    title: High wind
+    when: {wind_mps_gte: 10}
+    severity: MEDIUM
+    escalate:
+      - {when: {wind_mps_gte: 12}, severity: HIGH}
+      - {when: {wind_mps_gte: 15}, severity: CRITICAL}
+    dedup_by: global
+    cooldown_min: 30
+    message: "Wind {wind_mps:.1f} m/s over {zone_name} ({time})."
+    recommendation: "Above safe limits: drop altitude and return to dock; hold further patrols until the wind falls below 10 m/s."
+
+  - id: geofence_breach
+    category: safety
+    scope: telemetry
+    title: Geofence breach
+    when: {geofence_breach: true}
+    severity: HIGH
+    dedup_by: global
+    cooldown_min: 15
+    message: "Drone outside the geofence at {time} (camera view: {zone_name})."
+    recommendation: "Command an immediate return inside the geofence. Check wind and GPS; airspace rules may require logging the incident."
+
+  - id: gps_lost
+    category: safety
+    scope: telemetry
+    title: GPS signal lost
+    when: {gps_lost: true}
+    severity: MEDIUM
+    dedup_by: global
+    cooldown_min: 15
+    message: "GPS fix lost at {time}; zone is estimated from {zone_source}."
+    recommendation: "Switch to vision or optical-flow position hold and return to dock if the fix doesn't come back within 60 s."
+
+  - id: altitude_out_of_range
+    category: safety
+    scope: telemetry
+    title: Altitude out of range
+    when:
+      any_of:
+        - {alt_m_gt: 80}
+        - {alt_m_lt: 20}
+    severity: MEDIUM
+    dedup_by: global
+    cooldown_min: 15
+    message: "Drone altitude {alt_m:.0f} m is outside the allowed 20-80 m band ({time})."
+    recommendation: "Bring the drone back into the approved altitude band; check the flight plan and the barometer."

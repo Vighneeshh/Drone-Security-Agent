@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+node_modules/
+frontend/dist/
+data/drone.db*
+data/videos/*/raw/
+*.mp4
+.claude/settings.local.json

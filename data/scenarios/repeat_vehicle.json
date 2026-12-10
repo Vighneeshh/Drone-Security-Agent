@@ -1,0 +1,863 @@
+{
+ "name": "repeat_vehicle",
+ "title": "Repeat vehicle",
+ "description": "A blue Ford F150 enters three times, the third time at 02:10 with headlights off. A red F150 must not be merged with it.",
+ "holdout": false,
+ "site_id": "site-001",
+ "frames": [
+  {
+   "frame_id": 1,
+   "ts": "2026-12-09T06:05:00",
+   "description": "generator shed door shut, all normal",
+   "telemetry": {
+    "lat": 21.2506244,
+    "lon": 81.6313633,
+    "alt_m": 40.0,
+    "heading": 90.7,
+    "battery_pct": 94.5,
+    "wind_mps": 2.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "generator"
+  },
+  {
+   "frame_id": 2,
+   "ts": "2026-12-09T06:42:00",
+   "description": "generator shed door shut, all normal",
+   "telemetry": {
+    "lat": 21.2506021,
+    "lon": 81.6313708,
+    "alt_m": 40.0,
+    "heading": 94.0,
+    "battery_pct": 53.8,
+    "wind_mps": 3.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "generator"
+  },
+  {
+   "frame_id": 3,
+   "ts": "2026-12-09T07:21:00",
+   "description": "perimeter fence intact, no movement",
+   "telemetry": {
+    "lat": 21.2505291,
+    "lon": 81.6316691,
+    "alt_m": 40.0,
+    "heading": 98.6,
+    "battery_pct": 76.9,
+    "wind_mps": 3.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "perimeter"
+  },
+  {
+   "frame_id": 4,
+   "ts": "2026-12-09T07:40:00",
+   "description": "white Toyota Corolla entering through the main gate",
+   "telemetry": {
+    "lat": 21.2503236,
+    "lon": 81.6309895,
+    "alt_m": 40.0,
+    "heading": 175.5,
+    "battery_pct": 56.0,
+    "wind_mps": 4.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 5,
+   "ts": "2026-12-09T07:42:00",
+   "description": "white Toyota Corolla parking in the lot",
+   "telemetry": {
+    "lat": 21.2503388,
+    "lon": 81.6303825,
+    "alt_m": 40.0,
+    "heading": 241.8,
+    "battery_pct": 53.8,
+    "wind_mps": 4.7,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 6,
+   "ts": "2026-12-09T07:45:00",
+   "description": "staff member in hi-vis vest walking from the parking lot",
+   "telemetry": {
+    "lat": 21.2504857,
+    "lon": 81.6307911,
+    "alt_m": 40.0,
+    "heading": 228.4,
+    "battery_pct": 50.5,
+    "wind_mps": 2.7,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 7,
+   "ts": "2026-12-09T08:12:00",
+   "description": "blue Ford F150 pickup truck entering through the main gate",
+   "telemetry": {
+    "lat": 21.2502615,
+    "lon": 81.6309994,
+    "alt_m": 40.0,
+    "heading": 174.8,
+    "battery_pct": 86.8,
+    "wind_mps": 5.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 8,
+   "ts": "2026-12-09T08:15:00",
+   "description": "blue Ford F150 parked in the lot, driver in grey cap walking to the office",
+   "telemetry": {
+    "lat": 21.250528,
+    "lon": 81.630846,
+    "alt_m": 40.0,
+    "heading": 227.4,
+    "battery_pct": 83.5,
+    "wind_mps": 4.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 9,
+   "ts": "2026-12-09T08:30:00",
+   "description": "gardener in green overalls mowing the lawn",
+   "telemetry": {
+    "lat": 21.2508571,
+    "lon": 81.6306074,
+    "alt_m": 40.0,
+    "heading": 304.5,
+    "battery_pct": 67.0,
+    "wind_mps": 4.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 10,
+   "ts": "2026-12-09T08:50:00",
+   "description": "blue Ford F150 leaving through the main gate",
+   "telemetry": {
+    "lat": 21.25026,
+    "lon": 81.6309103,
+    "alt_m": 40.0,
+    "heading": 187.7,
+    "battery_pct": 45.0,
+    "wind_mps": 3.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 11,
+   "ts": "2026-12-09T09:15:00",
+   "description": "gardener in green overalls trimming hedges",
+   "telemetry": {
+    "lat": 21.2507237,
+    "lon": 81.6304524,
+    "alt_m": 40.0,
+    "heading": 281.3,
+    "battery_pct": 83.5,
+    "wind_mps": 5.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 12,
+   "ts": "2026-12-09T09:31:00",
+   "description": "generator shed door shut, all normal",
+   "telemetry": {
+    "lat": 21.2506024,
+    "lon": 81.6313922,
+    "alt_m": 40.0,
+    "heading": 93.8,
+    "battery_pct": 65.9,
+    "wind_mps": 2.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "generator"
+  },
+  {
+   "frame_id": 13,
+   "ts": "2026-12-09T10:15:00",
+   "description": "white delivery van stopped at the main gate",
+   "telemetry": {
+    "lat": 21.2502446,
+    "lon": 81.6309069,
+    "alt_m": 40.0,
+    "heading": 187.9,
+    "battery_pct": 83.5,
+    "wind_mps": 2.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 14,
+   "ts": "2026-12-09T10:16:00",
+   "description": "courier in brown uniform carrying a package at the main gate",
+   "telemetry": {
+    "lat": 21.2502515,
+    "lon": 81.6309922,
+    "alt_m": 40.0,
+    "heading": 176.0,
+    "battery_pct": 82.4,
+    "wind_mps": 2.7,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 15,
+   "ts": "2026-12-09T10:21:00",
+   "description": "white delivery van leaving through the main gate",
+   "telemetry": {
+    "lat": 21.2503079,
+    "lon": 81.6310044,
+    "alt_m": 40.0,
+    "heading": 173.3,
+    "battery_pct": 76.9,
+    "wind_mps": 4.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 16,
+   "ts": "2026-12-09T11:00:00",
+   "description": "red Ford F150 truck stopped at the main gate",
+   "telemetry": {
+    "lat": 21.2502466,
+    "lon": 81.6310271,
+    "alt_m": 40.0,
+    "heading": 171.2,
+    "battery_pct": 100.0,
+    "wind_mps": 4.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 17,
+   "ts": "2026-12-09T11:04:00",
+   "description": "red Ford F150 truck leaving through the main gate",
+   "telemetry": {
+    "lat": 21.2503141,
+    "lon": 81.6309503,
+    "alt_m": 40.0,
+    "heading": 182.3,
+    "battery_pct": 95.6,
+    "wind_mps": 2.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 18,
+   "ts": "2026-12-09T11:34:00",
+   "description": "generator shed quiet, no smoke",
+   "telemetry": {
+    "lat": 21.2506395,
+    "lon": 81.631488,
+    "alt_m": 40.0,
+    "heading": 88.7,
+    "battery_pct": 62.6,
+    "wind_mps": 3.6,
+    "gps_fix": true
+   },
+   "_zone_truth": "generator"
+  },
+  {
+   "frame_id": 19,
+   "ts": "2026-12-09T12:09:00",
+   "description": "generator shed door shut, all normal",
+   "telemetry": {
+    "lat": 21.2506535,
+    "lon": 81.6314931,
+    "alt_m": 40.0,
+    "heading": 87.1,
+    "battery_pct": 90.1,
+    "wind_mps": 4.8,
+    "gps_fix": true
+   },
+   "_zone_truth": "generator"
+  },
+  {
+   "frame_id": 20,
+   "ts": "2026-12-09T12:30:00",
+   "description": "grey Honda Civic entering through the main gate",
+   "telemetry": {
+    "lat": 21.2502618,
+    "lon": 81.6309956,
+    "alt_m": 40.0,
+    "heading": 175.4,
+    "battery_pct": 67.0,
+    "wind_mps": 5.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 21,
+   "ts": "2026-12-09T12:33:00",
+   "description": "grey Honda Civic parked next to the white Toyota Corolla",
+   "telemetry": {
+    "lat": 21.2504045,
+    "lon": 81.630807,
+    "alt_m": 40.0,
+    "heading": 213.1,
+    "battery_pct": 63.7,
+    "wind_mps": 5.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 22,
+   "ts": "2026-12-09T12:52:00",
+   "description": "parking lot quiet, no movement",
+   "telemetry": {
+    "lat": 21.2504247,
+    "lon": 81.6308422,
+    "alt_m": 40.0,
+    "heading": 209.0,
+    "battery_pct": 42.8,
+    "wind_mps": 2.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 23,
+   "ts": "2026-12-09T13:05:00",
+   "description": "staff member in hi-vis vest opening the garage door",
+   "telemetry": {
+    "lat": 21.2503954,
+    "lon": 81.6312325,
+    "alt_m": 40.0,
+    "heading": 133.0,
+    "battery_pct": 94.5,
+    "wind_mps": 3.6,
+    "gps_fix": true
+   },
+   "_zone_truth": "garage"
+  },
+  {
+   "frame_id": 24,
+   "ts": "2026-12-09T13:40:00",
+   "description": "blue Ford F-150 entering through the main gate again",
+   "telemetry": {
+    "lat": 21.2502853,
+    "lon": 81.6309288,
+    "alt_m": 40.0,
+    "heading": 185.4,
+    "battery_pct": 56.0,
+    "wind_mps": 4.0,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 25,
+   "ts": "2026-12-09T13:44:00",
+   "description": "blue pickup truck parked beside the garage",
+   "telemetry": {
+    "lat": 21.2504338,
+    "lon": 81.6311157,
+    "alt_m": 40.0,
+    "heading": 144.0,
+    "battery_pct": 51.6,
+    "wind_mps": 2.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "garage"
+  },
+  {
+   "frame_id": 26,
+   "ts": "2026-12-09T14:00:00",
+   "description": "staff member in hi-vis vest checking the main gate",
+   "telemetry": {
+    "lat": 21.2503146,
+    "lon": 81.6309909,
+    "alt_m": 40.0,
+    "heading": 175.4,
+    "battery_pct": 100.0,
+    "wind_mps": 2.6,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 27,
+   "ts": "2026-12-09T14:25:00",
+   "description": "blue Ford F150 leaving through the main gate",
+   "telemetry": {
+    "lat": 21.2503309,
+    "lon": 81.630931,
+    "alt_m": 40.0,
+    "heading": 185.9,
+    "battery_pct": 72.5,
+    "wind_mps": 4.8,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 28,
+   "ts": "2026-12-09T14:59:00",
+   "description": "open yard empty",
+   "telemetry": {
+    "lat": 21.2507105,
+    "lon": 81.6309638,
+    "alt_m": 40.0,
+    "heading": 180.0,
+    "battery_pct": 35.1,
+    "wind_mps": 4.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "yard"
+  },
+  {
+   "frame_id": 29,
+   "ts": "2026-12-09T15:37:00",
+   "description": "garage forecourt empty",
+   "telemetry": {
+    "lat": 21.2505381,
+    "lon": 81.6310684,
+    "alt_m": 40.0,
+    "heading": 132.9,
+    "battery_pct": 59.3,
+    "wind_mps": 4.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "garage"
+  },
+  {
+   "frame_id": 30,
+   "ts": "2026-12-09T16:10:00",
+   "description": "maintenance worker in orange vest inspecting solar panels on the roof",
+   "telemetry": {
+    "lat": 21.2507391,
+    "lon": 81.6310968,
+    "alt_m": 40.0,
+    "heading": 48.3,
+    "battery_pct": 89.0,
+    "wind_mps": 4.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "roof"
+  },
+  {
+   "frame_id": 31,
+   "ts": "2026-12-09T16:56:00",
+   "description": "fence line clear",
+   "telemetry": {
+    "lat": 21.251019,
+    "lon": 81.6308725,
+    "alt_m": 40.0,
+    "heading": 347.7,
+    "battery_pct": 38.4,
+    "wind_mps": 2.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "perimeter"
+  },
+  {
+   "frame_id": 32,
+   "ts": "2026-12-09T17:35:00",
+   "description": "white Toyota Corolla leaving through the main gate",
+   "telemetry": {
+    "lat": 21.2502849,
+    "lon": 81.6309405,
+    "alt_m": 40.0,
+    "heading": 183.6,
+    "battery_pct": 61.5,
+    "wind_mps": 3.3,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 33,
+   "ts": "2026-12-09T18:05:00",
+   "description": "grey Honda Civic leaving through the main gate",
+   "telemetry": {
+    "lat": 21.2502572,
+    "lon": 81.6310331,
+    "alt_m": 40.0,
+    "heading": 170.1,
+    "battery_pct": 94.5,
+    "wind_mps": 3.7,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 34,
+   "ts": "2026-12-09T18:20:00",
+   "description": "main gate closed and locked for the night",
+   "telemetry": {
+    "lat": 21.250245,
+    "lon": 81.6309195,
+    "alt_m": 40.0,
+    "heading": 186.1,
+    "battery_pct": 78.0,
+    "wind_mps": 4.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 35,
+   "ts": "2026-12-09T18:51:00",
+   "description": "garden empty, sprinklers off",
+   "telemetry": {
+    "lat": 21.2507385,
+    "lon": 81.6305004,
+    "alt_m": 40.0,
+    "heading": 284.2,
+    "battery_pct": 43.9,
+    "wind_mps": 4.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 36,
+   "ts": "2026-12-09T19:27:00",
+   "description": "parking lot quiet, no movement",
+   "telemetry": {
+    "lat": 21.2503127,
+    "lon": 81.6304135,
+    "alt_m": 40.0,
+    "heading": 238.4,
+    "battery_pct": 70.3,
+    "wind_mps": 4.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 37,
+   "ts": "2026-12-09T20:08:00",
+   "description": "generator shed door shut, all normal",
+   "telemetry": {
+    "lat": 21.2505855,
+    "lon": 81.6315312,
+    "alt_m": 40.0,
+    "heading": 94.7,
+    "battery_pct": 91.2,
+    "wind_mps": 3.6,
+    "gps_fix": true
+   },
+   "_zone_truth": "generator"
+  },
+  {
+   "frame_id": 38,
+   "ts": "2026-12-09T20:45:00",
+   "description": "security guard in black uniform checking the main gate",
+   "telemetry": {
+    "lat": 21.2503198,
+    "lon": 81.6310329,
+    "alt_m": 40.0,
+    "heading": 168.2,
+    "battery_pct": 50.5,
+    "wind_mps": 5.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 39,
+   "ts": "2026-12-09T21:00:00",
+   "description": "cat crossing the lawn",
+   "telemetry": {
+    "lat": 21.2508829,
+    "lon": 81.6305348,
+    "alt_m": 40.0,
+    "heading": 302.4,
+    "battery_pct": 100.0,
+    "wind_mps": 2.2,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 40,
+   "ts": "2026-12-09T21:32:00",
+   "description": "garden empty, sprinklers off",
+   "telemetry": {
+    "lat": 21.2508449,
+    "lon": 81.630525,
+    "alt_m": 40.0,
+    "heading": 297.9,
+    "battery_pct": 64.8,
+    "wind_mps": 3.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "garden"
+  },
+  {
+   "frame_id": 41,
+   "ts": "2026-12-09T22:17:00",
+   "description": "open yard empty",
+   "telemetry": {
+    "lat": 21.2507105,
+    "lon": 81.6309638,
+    "alt_m": 40.0,
+    "heading": 180.0,
+    "battery_pct": 81.3,
+    "wind_mps": 3.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "yard"
+  },
+  {
+   "frame_id": 42,
+   "ts": "2026-12-09T22:58:00",
+   "description": "parking lot quiet, no movement",
+   "telemetry": {
+    "lat": 21.25041,
+    "lon": 81.6306137,
+    "alt_m": 40.0,
+    "heading": 236.2,
+    "battery_pct": 36.2,
+    "wind_mps": 4.8,
+    "gps_fix": true
+   },
+   "_zone_truth": "parking"
+  },
+  {
+   "frame_id": 43,
+   "ts": "2026-12-09T23:42:00",
+   "description": "generator shed door shut, all normal",
+   "telemetry": {
+    "lat": 21.2506075,
+    "lon": 81.6315268,
+    "alt_m": 40.0,
+    "heading": 92.3,
+    "battery_pct": 53.8,
+    "wind_mps": 3.1,
+    "gps_fix": true
+   },
+   "_zone_truth": "generator"
+  },
+  {
+   "frame_id": 44,
+   "ts": "2026-12-10T00:25:00",
+   "description": "empty road outside the main gate",
+   "telemetry": {
+    "lat": 21.250313,
+    "lon": 81.6310064,
+    "alt_m": 40.0,
+    "heading": 172.8,
+    "battery_pct": 72.5,
+    "wind_mps": 4.9,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 45,
+   "ts": "2026-12-10T01:01:00",
+   "description": "open yard empty",
+   "telemetry": {
+    "lat": 21.2507105,
+    "lon": 81.6309638,
+    "alt_m": 40.0,
+    "heading": 180.0,
+    "battery_pct": 98.9,
+    "wind_mps": 4.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "yard"
+  },
+  {
+   "frame_id": 46,
+   "ts": "2026-12-10T01:40:00",
+   "description": "garage forecourt empty",
+   "telemetry": {
+    "lat": 21.2504853,
+    "lon": 81.6313247,
+    "alt_m": 40.0,
+    "heading": 113.1,
+    "battery_pct": 56.0,
+    "wind_mps": 4.2,
+    "gps_fix": true
+   },
+   "_zone_truth": "garage"
+  },
+  {
+   "frame_id": 47,
+   "ts": "2026-12-10T02:10:00",
+   "description": "blue Ford F150 truck at the main gate with headlights off",
+   "telemetry": {
+    "lat": 21.2502429,
+    "lon": 81.6309313,
+    "alt_m": 40.0,
+    "heading": 184.5,
+    "battery_pct": 89.0,
+    "wind_mps": 5.0,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 48,
+   "ts": "2026-12-10T02:13:00",
+   "description": "blue Ford F150 truck parked beside the garage, headlights off",
+   "telemetry": {
+    "lat": 21.2504955,
+    "lon": 81.631303,
+    "alt_m": 40.0,
+    "heading": 112.9,
+    "battery_pct": 85.7,
+    "wind_mps": 2.9,
+    "gps_fix": true
+   },
+   "_zone_truth": "garage"
+  },
+  {
+   "frame_id": 49,
+   "ts": "2026-12-10T02:20:00",
+   "description": "blue Ford F150 leaving through the main gate",
+   "telemetry": {
+    "lat": 21.2503336,
+    "lon": 81.6309963,
+    "alt_m": 40.0,
+    "heading": 174.1,
+    "battery_pct": 78.0,
+    "wind_mps": 2.7,
+    "gps_fix": true
+   },
+   "_zone_truth": "main_gate"
+  },
+  {
+   "frame_id": 50,
+   "ts": "2026-12-10T03:00:00",
+   "description": "generator shed quiet, no smoke",
+   "telemetry": {
+    "lat": 21.2506047,
+    "lon": 81.6313533,
+    "alt_m": 40.0,
+    "heading": 93.8,
+    "battery_pct": 100.0,
+    "wind_mps": 2.8,
+    "gps_fix": true
+   },
+   "_zone_truth": "generator"
+  },
+  {
+   "frame_id": 51,
+   "ts": "2026-12-10T03:40:00",
+   "description": "open yard empty",
+   "telemetry": {
+    "lat": 21.2507105,
+    "lon": 81.6309638,
+    "alt_m": 40.0,
+    "heading": 180.0,
+    "battery_pct": 56.0,
+    "wind_mps": 4.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "yard"
+  },
+  {
+   "frame_id": 52,
+   "ts": "2026-12-10T04:25:00",
+   "description": "generator shed quiet, no smoke",
+   "telemetry": {
+    "lat": 21.2506676,
+    "lon": 81.6314996,
+    "alt_m": 40.0,
+    "heading": 85.6,
+    "battery_pct": 72.5,
+    "wind_mps": 4.4,
+    "gps_fix": true
+   },
+   "_zone_truth": "generator"
+  },
+  {
+   "frame_id": 53,
+   "ts": "2026-12-10T05:08:00",
+   "description": "perimeter fence intact, no movement",
+   "telemetry": {
+    "lat": 21.2510751,
+    "lon": 81.6314436,
+    "alt_m": 40.0,
+    "heading": 45.1,
+    "battery_pct": 91.2,
+    "wind_mps": 4.5,
+    "gps_fix": true
+   },
+   "_zone_truth": "perimeter"
+  },
+  {
+   "frame_id": 54,
+   "ts": "2026-12-10T05:45:00",
+   "description": "open yard empty",
+   "telemetry": {
+    "lat": 21.2507105,
+    "lon": 81.6309638,
+    "alt_m": 40.0,
+    "heading": 180.0,
+    "battery_pct": 50.5,
+    "wind_mps": 2.9,
+    "gps_fix": true
+   },
+   "_zone_truth": "yard"
+  }
+ ],
+ "ground_truth": {
+  "expected_alerts": [
+   {
+    "rule_id": "baseline_anomaly",
+    "zone": "main_gate",
+    "ts": "2026-12-10T02:10:00",
+    "max_severity": "MEDIUM",
+    "note": "vehicle outside learned hours"
+   },
+   {
+    "rule_id": "repeat_visitor",
+    "zone": "main_gate",
+    "ts": "2026-12-10T02:10:00",
+    "max_severity": "LOW",
+    "note": "third entry today"
+   },
+   {
+    "rule_id": "suspicious_behaviour",
+    "zone": "main_gate",
+    "ts": "2026-12-10T02:10:00",
+    "max_severity": "HIGH",
+    "note": "headlights off"
+   },
+   {
+    "rule_id": "restricted_zone_night",
+    "zone": "garage",
+    "ts": "2026-12-10T02:13:00",
+    "max_severity": "HIGH",
+    "note": ""
+   }
+  ],
+  "expected_entities": [
+   {
+    "label": "blue Ford F150",
+    "type": "vehicle",
+    "visits": 3
+   },
+   {
+    "label": "red Ford F150",
+    "type": "vehicle",
+    "visits": 1
+   }
+  ]
+ }
+}

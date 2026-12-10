@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "drone-agent",
+      "runtimeExecutable": "D:/FlyBase/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "D:/FlyBase/backend", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}
