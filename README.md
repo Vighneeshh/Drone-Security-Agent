@@ -72,11 +72,16 @@ Why offline: VLM calls are slow and rate-limited, and the server has no GPU. Pre
 visitor sees the same rich captions instantly and for free. The trade-off is that it is not live; in production
 the same cascade would run on the dock (edge) with the VLM in the cloud (see ARCHITECTURE.md).
 
-## Deploy (Hugging Face Spaces, Docker)
-1. Create a Space → SDK **Docker** (blank). 2. Add secret `GEMINI_API_KEY` (optional).
-3. `git remote add space https://huggingface.co/spaces/<user>/<space>` and `git push space main`.
-The Dockerfile builds the React app, then serves it plus the API from one container on port 7860.
-Health check: `/api/health`. The index is rebuilt from `data/` on every start, so the demo is reproducible.
+## Deploy (Render, free, Docker)
+1. Push this repo to GitHub.
+2. On render.com: **New → Blueprint** → pick the repo (uses `render.yaml`), or **New → Web Service** → Docker.
+3. Set the `GEMINI_API_KEY` environment variable in the Render dashboard (optional: without it the app runs offline).
+4. Free instances sleep after 15 min idle. Point a free uptime monitor (UptimeRobot, cron-job.org) at
+   `https://<service>.onrender.com/api/health` every 10 min so evaluators never hit a cold start.
+
+The Dockerfile builds the React app, then serves it plus the API from one container (`$PORT`).
+The index is rebuilt from `data/` on every start, so the demo is reproducible.
+(Hugging Face Docker Spaces now need a paid plan, so they were dropped; see DECISIONS.md.)
 
 Environment variables: `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-2.5-flash`), `LLM_PROVIDER`,
 `OPENAI_API_KEY`/`OPENAI_BASE_URL`/`OPENAI_MODEL`, `FORCE_OFFLINE`, `DB_PATH`.

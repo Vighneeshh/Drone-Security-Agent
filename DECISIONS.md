@@ -8,8 +8,10 @@ Each entry: decision, alternatives, why. These are the choices I expect to be as
    query understanding → SQL filters, then BM25, then Gemini-embedding rerank, covers the need with zero extra
    infrastructure. Path to pgvector/Qdrant is in ARCHITECTURE.md.
 
-2. **Hugging Face Spaces (Docker) instead of Render.** Render's free tier sleeps after 15 minutes (≈50 s cold
-   start) with 512 MB RAM. An evaluator clicking the link could see a spinner. Spaces gives more headroom.
+2. **Render (free, Docker) for hosting.** The first choice was Hugging Face Spaces (Docker), but Docker Spaces now
+   require a paid plan. Render's free tier builds the same Dockerfile from GitHub. Its catch is sleeping after 15 min
+   idle (≈50 s cold start), solved with an uptime monitor pinging `/api/health`. 512 MB RAM is enough because we
+   deliberately avoided PyTorch (decision 1).
 
 3. **Plain `sqlite3` instead of SQLAlchemy.** The schema is 7 tables and FTS5 needs raw SQL anyway. Fewer moving parts.
 
